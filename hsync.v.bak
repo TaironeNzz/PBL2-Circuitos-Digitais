@@ -1,0 +1,3 @@
+module hsync(
+	input wire posicoes[3:0]
+	);

@@ -1,0 +1,11 @@
+module module modulo_principal;
+    // Declaração dos sinais que vão interligar os módulos
+    reg [2:0] entradas;
+    reg c;
+    wire [11:0] fundocores;
+    wire [11:0] quadradocores;
+
+    // Instanciando o módulo 'cores'
+    cores u_cores(.entradas(entradas),.c(c),.fundocores(fundocores),
+	 .quadradocores(quadradocores));
+endmodule

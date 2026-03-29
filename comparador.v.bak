@@ -1,0 +1,20 @@
+module comparadory(
+	input reg [9:0] a,
+	output result);
+	);
+	
+	wire an[9:0];
+	not not1(an[0],a[0]);
+	not not2(an[1],a[1]);
+	not not3(an[2],a[2]);
+	not not4(an[3],a[3]);
+	not not5(an[4],a[4]);
+	not not6(an[5],a[5]);
+	not not7(an[6],a[6]);
+	not not8(an[7],a[7]);
+	not not9(an[8],a[8]);
+	not not10(an[9],a[9]);
+	
+	//1000001101 = 525 em binario
+	and andout1(result,a[9],an[8],an[7],an[6],an[5],an[4],a[3],a[2],an[1],a[0]);
+endmodule

@@ -1,0 +1,40 @@
+module vsync (
+    input clk,
+    input reset,
+    input fim_linha,
+    output reg vsync
+);
+    reg [9:0] contadory;
+    wire fim_quadro;
+
+    // Detecta o fim do quadro
+    comparadory compy (
+        .a(contadory),
+        .result(fim_quadro)
+    );
+
+    // Contador de linhas
+    always @(posedge clk) begin
+        if (reset) begin
+            contadory <= 0;
+        end else if (fim_linha) begin
+            if (fim_quadro) begin
+                contadory <= 0;
+            end else begin
+                contadory <= contadory + 1;
+            end
+        end
+    end
+
+    // Geração do sinal vsync
+    always @(posedge clk) begin
+        if (reset) begin
+            vsync <= 1;
+        end else if (contadory >= 490 && contadory < 492) begin
+            vsync <= 0;
+        end else begin
+            vsync <= 1;
+        end
+    end
+
+endmodule

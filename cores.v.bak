@@ -1,0 +1,2 @@
+module cores(
+input a[0:2],output red[0:3],green[0:3],blue[0:3]);

@@ -1,0 +1,4 @@
+module posicoes(
+	input a,b,c,d,e,
+	output [9:0] posicao
+);
